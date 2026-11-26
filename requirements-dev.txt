@@ -1,0 +1,68 @@
+# Pinned runtime + test + build dependencies (uv pip compile pyproject.toml --extra dev --extra build)
+altgraph==0.17.5
+    # via pyinstaller
+brotli==1.2.1
+    # via yt-dlp
+certifi==2026.11.20
+    # via
+    #   requests
+    #   yt-dlp
+charset-normalizer==3.5.3
+    # via requests
+colorama==0.4.6
+    # via pytest
+idna==3.20
+    # via requests
+iniconfig==2.3.1
+    # via pytest
+mutagen==1.48.1
+    # via yt-dlp
+packaging==26.4
+    # via
+    #   pyinstaller
+    #   pyinstaller-hooks-contrib
+    #   pytest
+pefile==2024.8.26
+    # via pyinstaller
+pluggy==1.7.0
+    # via
+    #   pytest
+    #   pytest-qt
+pycryptodomex==3.24.2
+    # via yt-dlp
+pygments==2.21.0
+    # via pytest
+pyinstaller==6.22.3
+    # via batch-audio-downloader (pyproject.toml)
+pyinstaller-hooks-contrib==2026.10
+    # via pyinstaller
+pyside6-essentials==6.12.0
+    # via batch-audio-downloader (pyproject.toml)
+pytest==9.2.0
+    # via
+    #   batch-audio-downloader (pyproject.toml)
+    #   pytest-qt
+pytest-qt==4.5.0
+    # via batch-audio-downloader (pyproject.toml)
+pywin32-ctypes==0.2.3
+    # via pyinstaller
+requests==2.34.2
+    # via yt-dlp
+ruff==0.17.6
+    # via batch-audio-downloader (pyproject.toml)
+setuptools==84.2.1
+    # via pyinstaller
+shiboken6==6.12.0
+    # via pyside6-essentials
+typing-extensions==4.16.0
+    # via pytest-qt
+urllib3==2.8.0
+    # via
+    #   requests
+    #   yt-dlp
+websockets==17.4
+    # via yt-dlp
+yt-dlp==2026.11.23
+    # via batch-audio-downloader (pyproject.toml)
+yt-dlp-ejs==0.8.0
+    # via yt-dlp

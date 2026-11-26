@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "batch-audio-downloader"
+version = "1.0.0"
+description = "Free, open-source Windows app that downloads the audio of many YouTube videos at once and saves it as MP3."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Batch Audio Downloader contributors" }]
+keywords = ["youtube", "mp3", "audio", "downloader", "yt-dlp", "batch", "pyside6", "windows"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Win32 (MS Windows)",
+    "Environment :: X11 Applications :: Qt",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Multimedia :: Sound/Audio :: Conversion",
+]
+dependencies = [
+    "PySide6-Essentials>=6.12,<7",
+    # "default" brings yt-dlp-ejs (YouTube challenge solver), certifi, brotli, websockets, ...
+    "yt-dlp[default]>=2026.11.23",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9",
+    "pytest-qt>=4.5",
+    "ruff>=0.17",
+]
+build = [
+    "pyinstaller>=6.22",
+]
+
+[project.urls]
+Homepage = "https://github.com/Klewen/batch-audio-downloader"
+Issues = "https://github.com/Klewen/batch-audio-downloader/issues"
+
+[project.gui-scripts]
+batch-audio-downloader = "batch_audio_downloader.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+batch_audio_downloader = ["resources/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "network: needs internet access and FFmpeg/Deno (deselected unless --run-network is given)",
+]
+qt_api = "pyside6"
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = [
+    "RUF001",  # ambiguous unicode characters are intentional in UI strings
+    "RUF012",
+    "SIM108",
+    "B008",
+    "UP042",   # (str, Enum) is intentional
+    "SIM105",
+    "RUF046",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
+"src/batch_audio_downloader/ui/theme.py" = ["E501"]

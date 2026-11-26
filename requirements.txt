@@ -1,0 +1,31 @@
+# Pinned runtime dependencies (generated with: uv pip compile pyproject.toml -o requirements.txt)
+brotli==1.2.1
+    # via yt-dlp
+certifi==2026.11.20
+    # via
+    #   requests
+    #   yt-dlp
+charset-normalizer==3.5.3
+    # via requests
+idna==3.20
+    # via requests
+mutagen==1.48.1
+    # via yt-dlp
+pycryptodomex==3.24.2
+    # via yt-dlp
+pyside6-essentials==6.12.0
+    # via batch-audio-downloader (pyproject.toml)
+requests==2.34.2
+    # via yt-dlp
+shiboken6==6.12.0
+    # via pyside6-essentials
+urllib3==2.8.0
+    # via
+    #   requests
+    #   yt-dlp
+websockets==17.4
+    # via yt-dlp
+yt-dlp==2026.11.23
+    # via batch-audio-downloader (pyproject.toml)
+yt-dlp-ejs==0.8.0
+    # via yt-dlp
