@@ -95,11 +95,13 @@ def test_download_all_queues_and_completes(qtbot, window):
     assert statuses == ["Done", "Done", "Failed", "Failed"]
     assert model.index(2, COL_MESSAGE).data() == "Video unavailable"
     assert model.index(0, COL_TITLE).data() == "Song aaaaaaaaaaa"
-    # Counters are refreshed through a short coalescing timer.
-    qtbot.waitUntil(lambda: window.segments["completed"].text() == "Completed: 2", timeout=2000)
-    assert window.segments["failed"].text() == "Failed: 2"
-    assert window.segments["total"].text() == "Total: 4"
-    assert window.overall_label.text() == "Overall: 100%"
+    # Counters are refreshed through a short coalescing timer: wait for the final values together.
+    expected = {"completed": "Completed: 2", "failed": "Failed: 2", "total": "Total: 4"}
+    qtbot.waitUntil(
+        lambda: all(window.segments[key].text() == text for key, text in expected.items())
+        and window.overall_label.text() == "Overall: 100%",
+        timeout=5000,
+    )
     assert window.act_retry_failed.isEnabled()
     assert window.act_export_failed.isEnabled()
     assert "Finished: 2 completed, 2 failed" in window.status_label.text()
